@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom Weather App</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🌤️ Custom Weather App</h1>
+        
+        <form action="/weather" method="POST">
+            <input type="text" name="city" placeholder="Enter city name..." required autocomplete="off">
+            <button type="submit">Get Weather</button>
+        </form>
+
+        <% if (weather) { %>
+            <div class="weather-box">
+                <h2><%= weather.city %></h2>
+                <p class="temp"><%= weather.temperature %>°C</p>
+                <p class="desc">Condition: <span><%= weather.description %></span></p>
+                <p>Humidity: <span><%= weather.humidity %>%</span></p>
+                <p>Wind Speed: <span><%= weather.windSpeed %> m/s</span></p>
+            </div>
+        <% } %>
+
+        <% if (error) { %>
+            <p class="error"><%= error %></p>
+        <% } %>
+    </div>
+</body>
+</html>
